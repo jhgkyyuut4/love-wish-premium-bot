@@ -1,0 +1,9 @@
+name = "love-wish-premium-bot"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+
+# Create a D1 database in Cloudflare, then replace the database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "love-wish-premium-db"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
