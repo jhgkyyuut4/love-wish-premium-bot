@@ -1,0 +1,8 @@
+name = "love-wish-premium-bot"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "love-wish-premium-db"
+database_id = "7bcb8bb8-9b3a-49a3-a33d-f2fef8606a55"
