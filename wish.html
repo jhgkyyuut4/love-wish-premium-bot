@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>💖 Special Surprise For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700&family=Dancing+Script:wght@700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;width:100%;overflow:hidden;font-family:'Anek Bangla',sans-serif;background:#0d0015;color:#fff;}
+
+:root{
+  --bg-grad:radial-gradient(circle at 50% 30%, #46002c 0%, #170024 60%, #07000e 100%);
+  --fb-grad:radial-gradient(circle at 50% 30%, #46002c 0%, #170024 75%, #07000e 100%);
+  --giant-color:rgba(255,45,117,0.28);
+  --giant-shadow:drop-shadow(0 0 90px rgba(255,45,117,0.65));
+  --accent-gold:#ffe082;
+  --accent-pink:#ffb3d1;
+  --accent-main:#ff2d75;
+  --accent-soft:#ff6b9d;
+  --box-bg:rgba(22,0,32,0.52);
+  --box-border:rgba(255,65,130,0.65);
+  --env-grad:linear-gradient(145deg, #d81b60 0%, #ad1457 60%, #880e4f 100%);
+  --env-border:rgba(255, 140, 185, 0.55);
+  --env-flap:#ff4081;
+  --env-left:#b71550;
+  --env-right:#c2185b;
+  --env-bottom:#e91e63;
+}
+
+/* ডার্ক ওয়াইন-ভায়োলেট ও রোজ-গোল্ড বার্থডে থিম */
+body.theme-birthday{
+  background:#090018;
+  --bg-grad:radial-gradient(circle at 50% 28%, #3b0764 0%, #160329 62%, #06000c 100%);
+  --fb-grad:radial-gradient(circle at 50% 28%, #3b0764 0%, #160329 75%, #06000c 100%);
+  --giant-color:rgba(192,132,252,0.25);
+  --giant-shadow:drop-shadow(0 0 90px rgba(244,114,182,0.55));
+  --accent-gold:#fcd34d;
+  --accent-pink:#f0abfc;
+  --accent-main:#e879f9;
+  --accent-soft:#fb7185;
+  --box-bg:rgba(20,4,38,0.62);
+  --box-border:rgba(232,121,249,0.55);
+  --env-grad:linear-gradient(145deg, #7e22ce 0%, #581c87 60%, #3b0764 100%);
+  --env-border:rgba(240, 171, 252, 0.55);
+  --env-flap:#a855f7;
+  --env-left:#6b21a8;
+  --env-right:#7e22ce;
+  --env-bottom:#9333ea;
+}
+
+#customBg{position:fixed;inset:0;z-index:0;background:var(--bg-grad);}
+
+.giant-heart-bg{
+  position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);
+  z-index:1;font-size:360px;color:var(--giant-color);
+  filter:var(--giant-shadow);
+  animation:heartPulse 2.2s ease-in-out infinite;pointer-events:none;user-select:none;
+}
+@keyframes heartPulse{0%,100%{transform:translate(-50%,-50%) scale(1);} 50%{transform:translate(-50%,-50%) scale(1.12);}}
+#heartsCanvas{position:fixed;inset:0;z-index:2;pointer-events:none;}
+
+.touch-heart {
+  position: fixed;pointer-events: none;z-index: 99999;font-size: 22px;
+  animation: floatHeart 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes floatHeart {
+  0% { transform: scale(0.3) translateY(0); opacity: 1; filter: drop-shadow(0 0 6px var(--accent-main)); }
+  100% { transform: scale(1.6) translateY(-60px); opacity: 0; filter: drop-shadow(0 0 15px var(--accent-gold)); }
+}
+
+#giftScreen{
+  position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:24px 20px;
+  text-align:center;transition:opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);cursor:pointer;
+}
+#giftScreen.hide{opacity:0;pointer-events:none;}
+
+.envelope-intro-wrap {
+  display: flex;flex-direction: column;align-items: center;justify-content: center;
+  margin-bottom: 26px;animation: floatText 2.5s ease-in-out infinite alternate;
+}
+@keyframes floatText {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-7px); }
+}
+
+.tap-open-title {
+  font-family: 'Poppins', sans-serif;font-size: 1.85rem;font-weight: 800;
+  color: var(--accent-gold);letter-spacing: 0.5px;display: inline-flex;align-items: center;gap: 10px;
+  text-shadow: 0 0 18px rgba(255, 224, 130, 0.8), 0 0 35px var(--accent-main);
+}
+
+.sender-tag-title {
+  font-family: 'Dancing Script', cursive;font-size: 2rem;font-weight: 700;
+  letter-spacing: 2px;color: #fff;margin-top: 6px;text-transform: uppercase;
+  display: inline-flex;align-items: center;gap: 8px;text-shadow: 0 0 14px var(--accent-pink);
+}
+
+.envelope-container {
+  position: relative;width: 295px;height: 195px;cursor: pointer;
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 25px var(--accent-main));
+  transition: transform 0.3s ease;animation: envGlow 2.2s infinite alternate ease-in-out;
+}
+.envelope-container:active { transform: scale(0.96); }
+
+@keyframes envGlow {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.03); }
+}
+
+.envelope-base {
+  position: absolute;inset: 0;border-radius: 12px;background: var(--env-grad);
+  border: 1.5px solid var(--env-border);box-shadow: inset 0 0 20px rgba(0,0,0,0.4);overflow: hidden;
+}
+
+.envelope-left-fold {
+  position: absolute;left: 0;bottom: 0;width: 0;height: 0;
+  border-left: 147px solid var(--env-left);border-top: 97px solid transparent;border-bottom: 97px solid transparent;
+  z-index: 2;opacity: 0.85;
+}
+.envelope-right-fold {
+  position: absolute;right: 0;bottom: 0;width: 0;height: 0;
+  border-right: 147px solid var(--env-right);border-top: 97px solid transparent;border-bottom: 97px solid transparent;
+  z-index: 2;opacity: 0.85;
+}
+.envelope-bottom-fold {
+  position: absolute;left: 0;bottom: 0;width: 0;height: 0;
+  border-bottom: 110px solid var(--env-bottom);border-left: 147px solid transparent;border-right: 147px solid transparent;
+  z-index: 3;
+}
+.envelope-top-flap {
+  position: absolute;top: 0;left: 0;width: 0;height: 0;
+  border-top: 115px solid var(--env-flap);border-left: 147px solid transparent;border-right: 147px solid transparent;
+  transform-origin: top;transition: transform 0.8s ease, z-index 0.3s;z-index: 4;
+}
+.envelope-container.open .envelope-top-flap { transform: rotateX(180deg);z-index: 1; }
+
+.wax-seal {
+  position: absolute;top: 50%;left: 50%;transform: translate(-50%, -35%);
+  width: 58px;height: 58px;border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-gold) 0%, #ffb300 70%, #d48800 100%);
+  display: flex;align-items: center;justify-content: center;font-size: 26px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.5), 0 0 25px rgba(255, 224, 130, 0.95);
+  border: 2px solid #fff;z-index: 5;transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.envelope-container.open .wax-seal { transform: translate(-50%, -120%) scale(0.6);opacity: 0; }
+
+#wishScreen{
+  position:fixed;inset:0;z-index:9;display:none;flex-direction:column;
+  align-items:center;justify-content:center;padding:12px 16px;text-align:center;
+  opacity:0;transition:opacity 0.8s ease;overflow:hidden;
+}
+#wishScreen.show{display:flex;opacity:1;}
+.names-container{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:12px;width:100%;max-width:380px;}
+.from-to{font-family:'Poppins',sans-serif;font-size:0.8rem;color:var(--accent-pink);letter-spacing:3px;font-weight:700;}
+.sender-name, .receiver-name{
+  font-family:'Dancing Script',cursive;font-size:2.4rem;line-height:1.1;
+  background:linear-gradient(135deg,#ffffff,var(--accent-pink),var(--accent-soft));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.heart-divider{font-size:1.8rem;color:var(--accent-main);}
+.message-box{
+  position:relative;max-width:360px;width:92%;height:405px;
+  background:var(--box-bg);border:1.8px solid var(--box-border);
+  border-radius:28px;padding:16px 14px;margin-bottom:16px;
+  backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.box-heart-bg{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:250px;height:230px;opacity:0.65;filter:drop-shadow(0 0 30px var(--accent-main)) blur(1px);
+  animation:heartPulse 2.4s ease-in-out infinite;pointer-events:none;
+}
+.typed-text{position:relative;z-index:2;font-size:0.98rem;font-weight:600;line-height:1.55;text-align:center;width:100%;display:flex;flex-direction:column;align-items:center;}
+.line-gold{color:var(--accent-gold);text-shadow:0 1px 8px rgba(0,0,0,0.9);display:block;margin:1px 0;}
+.line-pink{color:#ffffff;text-shadow:0 1px 8px rgba(0,0,0,0.9);display:block;margin:1px 0;}
+.next-step-btn{
+  display:none;padding:12px 38px;background:linear-gradient(135deg,var(--accent-soft),var(--accent-main));
+  color:#fff;border:none;border-radius:50px;font-size:1.05rem;font-weight:800;
+  cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.5);font-family:'Poppins',sans-serif;letter-spacing:1.2px;
+}
+
+#proposalScreen{
+  position:fixed;inset:0;z-index:9;display:none;flex-direction:column;
+  align-items:center;justify-content:center;padding:20px;text-align:center;opacity:0;transition:opacity 0.8s ease;
+}
+#proposalScreen.show{display:flex;opacity:1;}
+.question-box{
+  max-width:390px;width:100%;background:var(--box-bg);border:1.8px solid var(--box-border);
+  border-radius:28px;padding:30px 20px;backdrop-filter:blur(20px);box-shadow:0 0 35px rgba(0,0,0,0.5);
+}
+.profile-avatar-wrap{width:130px;height:130px;margin:0 auto 16px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--accent-main),var(--accent-gold),var(--accent-soft));box-shadow:0 0 25px rgba(0,0,0,0.45);overflow:hidden;}
+.profile-avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#160329;}
+.proposal-top-text{font-size:1.1rem;color:var(--accent-gold);margin-bottom:8px;font-weight:600;}
+.question-title{font-family:'Poppins',sans-serif;font-size:1.65rem;font-weight:700;color:var(--accent-pink);margin-bottom:8px;}
+.question-sub{font-size:1rem;color:#f0f0f0;margin-bottom:24px;}
+.yn-btn-group{display:flex;justify-content:center;gap:15px;}
+.yn-btn{flex:1;padding:14px;border:none;border-radius:50px;font-size:1.15rem;font-weight:bold;cursor:pointer;font-family:'Poppins',sans-serif;}
+.btn-yes{background:linear-gradient(135deg,var(--accent-main),var(--accent-soft));color:#fff;box-shadow:0 8px 25px rgba(0,0,0,0.4);}
+.btn-no{background:rgba(255,255,255,0.15);color:#eee;border:1px solid rgba(255,255,255,0.25);}
+#yesResult{display:none;margin-top:16px;padding:18px 16px;background:rgba(255,255,255,0.08);border-radius:20px;border:1.5px solid var(--box-border);}
+#noResult{display:none;margin-top:16px;padding:18px 16px;background:rgba(0,0,0,0.55);border-radius:20px;border:1.5px solid rgba(255,255,255,0.25);}
+.share-btn-wrap{display:flex;flex-direction:column;gap:10px;margin-top:15px;}
+.share-btn{padding:12px;border-radius:50px;border:none;color:#fff;font-size:0.95rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:'Poppins',sans-serif;}
+.wa-btn{background:#25D366;}
+.open-reply-btn{margin-top:15px;width:100%;padding:13px;background:linear-gradient(135deg,var(--accent-gold),var(--accent-pink));color:#090018;border:none;border-radius:50px;font-size:0.98rem;font-weight:700;cursor:pointer;}
+
+#feedbackPage{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;background:var(--fb-grad);}
+#feedbackPage.show{display:flex;}
+.feedback-card{max-width:390px;width:100%;background:var(--box-bg);border:1.8px solid var(--box-border);border-radius:28px;padding:28px 20px;}
+.reply-textarea{width:100%;height:120px;border-radius:18px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.28);color:#fff;padding:14px;font-size:1rem;resize:none;outline:none;margin:15px 0;}
+.send-reply-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--accent-main),var(--accent-soft));color:#fff;border:none;border-radius:50px;font-size:1.05rem;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto" playsinline></audio>
+<div id="customBg"></div>
+<div class="giant-heart-bg" id="giantSymbol">❤️</div>
+<canvas id="heartsCanvas"></canvas>
+
+<div id="giftScreen">
+  <div class="envelope-intro-wrap">
+    <div class="tap-open-title">👉 Tap To Open 🎁</div>
+    <div class="sender-tag-title"><span id="frontSenderName">SPECIAL ONE</span> <span id="frontBadge">💌</span></div>
+  </div>
+
+  <div class="envelope-container" id="giftBox">
+    <div class="envelope-base"></div>
+    <div class="envelope-left-fold"></div>
+    <div class="envelope-right-fold"></div>
+    <div class="envelope-bottom-fold"></div>
+    <div class="envelope-top-flap"></div>
+    <div class="wax-seal" id="waxSeal">💛</div>
+  </div>
+</div>
+
+<div id="wishScreen">
+  <div class="names-container">
+    <div><div class="from-to">FROM</div><div class="sender-name" id="sNameDisplay"></div></div>
+    <div class="heart-divider" id="midSymbol">❤️</div>
+    <div><div class="from-to">TO</div><div class="receiver-name" id="rNameDisplay"></div></div>
+  </div>
+
+  <div class="message-box">
+    <svg class="box-heart-bg" viewBox="0 0 100 90">
+      <defs>
+        <radialGradient id="heartGrad" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" id="hgStop1" stop-color="#ff1a66" stop-opacity="0.95"/>
+          <stop offset="60%" id="hgStop2" stop-color="#e6004c" stop-opacity="0.75"/>
+          <stop offset="100%" id="hgStop3" stop-color="#b3003b" stop-opacity="0.2"/>
+        </radialGradient>
+      </defs>
+      <path fill="url(#heartGrad)" d="M50,85 C50,85 10,55 10,28 C10,12 22,2 35,2 C43,2 48,7 50,12 C52,7 57,2 65,2 C78,2 90,12 90,28 C90,55 50,85 50,85 Z" />
+    </svg>
+    <div class="typed-text" id="typedText"></div>
+  </div>
+  <button class="next-step-btn" id="nextStepBtn">NEXT STEP 👉</button>
+</div>
+
+<div id="proposalScreen">
+  <div class="question-box">
+    <div class="profile-avatar-wrap">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300" id="userAvatar" class="profile-avatar" alt="Avatar">
+    </div>
+    <div id="topTextsWrap">
+      <div class="proposal-top-text" id="pNoteDisplay">মনের গোপন কথাটি আজ সত্যি করে বলে দাও... 🙈</div>
+      <div class="question-title" id="qTitle">💖 Do you love me? 💖</div>
+      <div class="question-sub" id="qSub">মনের সব কথা আজ খুলে বলো... 🙈</div>
+      <div class="yn-btn-group" id="btnGroup">
+        <button class="yn-btn btn-yes" id="btnYes">YES 🥰</button>
+        <button class="yn-btn btn-no" id="btnNo">NO 🥺</button>
+      </div>
+    </div>
+
+    <div id="yesResult">
+      <h3 id="yesHeading" style="color:var(--accent-pink);margin-bottom:8px;">Yay! I Love You So Much! ❤️🥰</h3>
+      <p id="yesDesc" style="font-size:0.95rem;color:#fff;margin-bottom:12px;">তোমার হ্যাঁ বলাটাই আমার জীবনের সেরা অনুভূতি! সারাজীবন পাশে থেকো। 🌸✨</p>
+      <div class="share-btn-wrap">
+        <a class="share-btn wa-btn" id="waShare" href="#" target="_blank">💬 WhatsApp</a>
+      </div>
+      <button class="open-reply-btn" onclick="openNewPage('YES')">💌 কিছু বলতে চাইলে নিচে ট্যাপ করুন 👉</button>
+    </div>
+
+    <div id="noResult">
+      <p id="noDesc" style="font-size:1.05rem;line-height:1.8;color:var(--accent-pink);font-weight:600;margin-bottom:12px;">
+        তোমার মূল্যবান সময় দিয়ে পড়ার জন্য ধন্যবাদ! যাক ব্যাপার না, তুমি হয়তো আমার ভাগ্যে ছিলে না... 🥺
+      </p>
+      <button class="open-reply-btn" onclick="openNewPage('NO')">💌 কিছু বলতে চাইলে নিচে ট্যাপ করুন 👉</button>
+    </div>
+  </div>
+</div>
+
+<div id="feedbackPage">
+  <div class="feedback-card">
+    <div style="font-size:45px;margin-bottom:10px;">✍️💌</div>
+    <h3 style="font-size:1.35rem;color:var(--accent-gold);margin-bottom:8px;">মনের কথাটি লিখে পাঠান</h3>
+    <p style="font-size:0.95rem;color:#ddd;">আপনি যা লিখতে চান তা লিখে নিচে সেন্ড করুন, এটি সরাসরি বটের মাধ্যমে তার কাছে পৌঁছে যাবে...</p>
+    <textarea class="reply-textarea" id="customInputMsg" placeholder="আপনার মনের কথা এখানে লিখুন..."></textarea>
+    <button class="send-reply-btn" id="sendCustomBtn" onclick="submitCustomMessage()">SEND MESSAGE 🚀</button>
+    <div id="replySuccessAlert" style="display:none;margin-top:15px;color:#85ffb9;font-weight:700;">✅ আপনার মেসেজটি সফলভাবে বটে পাঠানো হয়েছে! 💖</div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+// নিচের লাইনে আপনার Worker-এর আসল লিংক বসান (যেমন: "https://love-wish-premium-bot.your-sub.workers.dev")
+const BOT_BACKEND_URL = "https://love-wish-premium-bot.your-sub.workers.dev";
+const DEFAULT_SONG_URL = "https://tehhjf.github.io/love-wish-bot/song.mp3";
+const DEFAULT_AVATAR_URL = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300";
+
+const urlParams = new URLSearchParams(window.location.search);
+const wishId = (urlParams.get('id') || '').trim();
+let wishType = (urlParams.get('type') || 'love').toLowerCase() === 'birthday' ? 'birthday' : 'love';
+
+function getBackendBase() {
+  if (BOT_BACKEND_URL && !BOT_BACKEND_URL.includes("your-sub.workers.dev")) {
+    return BOT_BACKEND_URL.replace(/\/+$/, "");
+  }
+  return window.location.origin;
+}
+
+const BACKEND_BASE = getBackendBase();
+
+let senderName = "";
+let receiverName = "";
+let waNumber = "";
+let selectedChoice = null;
+let linesData = [];
+let isDataLoaded = false;
+let heartEmojis = ["❤️","💖","💕","🌸","✨"];
+const audioEl = document.getElementById('bgMusic');
+const avatarEl = document.getElementById('userAvatar');
+audioEl.src = DEFAULT_SONG_URL;
+
+avatarEl.addEventListener('error', function() {
+  if (avatarEl.src !== DEFAULT_AVATAR_URL) {
+    avatarEl.src = DEFAULT_AVATAR_URL;
+  }
+});
+
+function applyWishTypeTheme(type) {
+  wishType = type === 'birthday' ? 'birthday' : 'love';
+  const isBday = wishType === 'birthday';
+  document.body.classList.toggle('theme-birthday', isBday);
+
+  if (isBday) {
+    document.title = "🎂 Happy Birthday Surprise For You";
+    document.getElementById('giantSymbol').innerText = "🎂";
+    document.getElementById('frontBadge').innerText = "🎂";
+    document.getElementById('waxSeal').innerText = "🎈";
+    document.getElementById('midSymbol').innerText = "🎂";
+    document.getElementById('qTitle').innerText = "🎂 Happy Birthday Wish! 🎉";
+    document.getElementById('qSub').innerText = "আজকের দিনটি তোমার জন্য কেমন লাগছে? 🎈";
+    document.getElementById('yesHeading').innerText = "Happy Birthday! 🎉🎂";
+    document.getElementById('yesDesc').innerText = "তোমার জন্মদিনের শুভেচ্ছাটা মনে ধরেছে জেনে অনেক ভালো লাগলো! প্রতিটি দিন হাসি ও আনন্দে ভরে উঠুক। 🎈✨";
+    document.getElementById('noDesc').innerText = "তোমার মূল্যবান সময় দিয়ে পড়ার জন্য ধন্যবাদ! জন্মদিনের অনেক অনেক শুভেচ্ছা ও ভালোবাসা রইলো। 🎂🎈";
+    heartEmojis = ["🎂","🎈","🎉","✨","💜"];
+  } else {
+    document.title = "💖 Special Surprise For You";
+    document.getElementById('giantSymbol').innerText = "❤️";
+    document.getElementById('frontBadge').innerText = "💌";
+    document.getElementById('waxSeal').innerText = "💛";
+    document.getElementById('midSymbol').innerText = "❤️";
+    document.getElementById('qTitle').innerText = "💖 Do you love me? 💖";
+    document.getElementById('qSub').innerText = "মনের সব কথা আজ খুলে বলো... 🙈";
+    document.getElementById('yesHeading').innerText = "Yay! I Love You So Much! ❤️🥰";
+    document.getElementById('yesDesc').innerText = "তোমার হ্যাঁ বলাটাই আমার জীবনের সেরা অনুভূতি! সারাজীবন পাশে থেকো। 🌸✨";
+    document.getElementById('noDesc').innerText = "তোমার মূল্যবান সময় দিয়ে পড়ার জন্য ধন্যবাদ! যাক ব্যাপার না, তুমি হয়তো আমার ভাগ্যে ছিলে না... 🥺";
+    heartEmojis = ["❤️","💖","💕","🌸","✨"];
+  }
+
+  document.getElementById('hgStop1').setAttribute('stop-color', isBday ? '#e879f9' : '#ff1a66');
+  document.getElementById('hgStop2').setAttribute('stop-color', isBday ? '#9333ea' : '#e6004c');
+  document.getElementById('hgStop3').setAttribute('stop-color', isBday ? '#581c87' : '#b3003b');
+}
+
+applyWishTypeTheme(wishType);
+
+document.addEventListener('pointerdown', function(e) {
+  const heart = document.createElement('div');
+  heart.className = 'touch-heart';
+  heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  heart.style.left = (e.clientX - 10) + 'px';
+  heart.style.top = (e.clientY - 15) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 900);
+});
+
+function playAudioSafe() {
+  if (!audioEl) return;
+  if (!audioEl.src) audioEl.src = DEFAULT_SONG_URL;
+  audioEl.play().catch(() => {
+    if (audioEl.src !== DEFAULT_SONG_URL) {
+      audioEl.src = DEFAULT_SONG_URL;
+      audioEl.play().catch(() => {});
+    }
+  });
+}
+
+const fallbackMessage = `গুছিয়ে বলতে পারিনা কোন কিছু..!😅
+তবে যতোটুকু পেরেছি
+মনের অন্তরাল থেকে লিখেছি..🤕
+তুমি আমার মস্তিষ্কে থাকা..!
+এক নীরব অনুভূতি,🙂
+ভালো লাগা নাকি ভালোবাসা
+তা আমি বলতে পারবো না..!
+তবে এটুকু বলতে পারি
+আমাকে ভালোবেসে
+তুমি কখনো ঠকবে না..!💖`;
+
+function setAvatarSafely(url) {
+  if (!url) return;
+  const img = new Image();
+  img.onload = function() { avatarEl.src = url; };
+  img.onerror = function() { avatarEl.src = DEFAULT_AVATAR_URL; };
+  img.src = url;
+}
+
+function applyWishData(w) {
+  if (w.type) applyWishTypeTheme(w.type);
+  senderName = w.sender || "Special Sender";
+  receiverName = w.receiver || "Special Someone";
+  waNumber = (w.wa || "").replace(/[^0-9]/g, '');
+
+  document.getElementById('sNameDisplay').innerText = senderName;
+  document.getElementById('frontSenderName').innerText = senderName;
+  document.getElementById('rNameDisplay').innerText = receiverName;
+  if (w.note) document.getElementById('pNoteDisplay').innerText = w.note;
+  if (w.photo_url) setAvatarSafely(w.photo_url);
+  if (w.audio_url) {
+    audioEl.src = w.audio_url;
+    audioEl.load();
+  }
+
+  const rawMsg = w.message || fallbackMessage;
+  linesData = rawMsg.split('\n').map(l => l.trim()).filter(l => l);
+}
+
+if (wishId) {
+  fetch(`${BACKEND_BASE}/api/wish?id=${encodeURIComponent(wishId)}`)
+    .then(res => res.json())
+    .then(resData => {
+      if (resData && resData.ok && resData.wish) {
+        applyWishData(resData.wish);
+      } else {
+        applyFallback();
+      }
+      isDataLoaded = true;
+    })
+    .catch(() => { applyFallback(); isDataLoaded = true; });
+} else {
+  applyFallback();
+  isDataLoaded = true;
+}
+
+function applyFallback() {
+  senderName = "Special One";
+  receiverName = "Dear";
+  document.getElementById('sNameDisplay').innerText = senderName;
+  document.getElementById('frontSenderName').innerText = senderName;
+  document.getElementById('rNameDisplay').innerText = receiverName;
+  linesData = fallbackMessage.split('\n').map(l => l.trim()).filter(l => l);
+}
+
+function sendBotReply(choice, feedbackText) {
+  if (!wishId) return Promise.resolve({ ok: false });
+  const payload = { id: wishId, response: choice };
+  if (typeof feedbackText === "string") payload.feedback = feedbackText;
+  return fetch(`${BACKEND_BASE}/api/response`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(r => r.json()).catch(() => ({ ok: false }));
+}
+
+window.openNewPage = function(choice) {
+  if (choice) selectedChoice = choice;
+  document.getElementById("proposalScreen").style.display = "none";
+  document.getElementById("feedbackPage").classList.add("show");
+};
+
+window.submitCustomMessage = function() {
+  const msgText = document.getElementById("customInputMsg").value.trim();
+  if(!msgText) { alert("দয়া করে কিছু লিখে তারপর সেন্ড করুন!"); return; }
+  const btn = document.getElementById("sendCustomBtn");
+  btn.disabled = true;
+  btn.textContent = "বটে পাঠানো হচ্ছে...";
+
+  sendBotReply(selectedChoice || "YES", msgText)
+    .then(() => {
+      btn.style.display = "none";
+      document.getElementById("customInputMsg").style.display = "none";
+      document.getElementById("replySuccessAlert").style.display = "block";
+    })
+    .catch(() => { btn.disabled = false; btn.textContent = "SEND MESSAGE 🚀"; });
+};
+
+const canvas = document.getElementById("heartsCanvas");
+const ctx = canvas.getContext("2d");
+let W = canvas.width = window.innerWidth;
+let H = canvas.height = window.innerHeight;
+const hearts = [];
+
+function Heart() {
+  this.x = Math.random() * W;
+  this.y = H + 20;
+  this.size = 14 + Math.random() * 24;
+  this.speedY = 1 + Math.random() * 2;
+  this.emoji = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+}
+Heart.prototype.update = function() {
+  this.y -= this.speedY;
+  if(this.y < -30) { this.y = H + 20; this.x = Math.random() * W; }
+};
+Heart.prototype.draw = function() { ctx.font = this.size + "px serif"; ctx.fillText(this.emoji, this.x, this.y); };
+function loop() {
+  ctx.clearRect(0,0,W,H);
+  for(let i=0; i<hearts.length; i++){ hearts[i].update(); hearts[i].draw(); }
+  requestAnimationFrame(loop);
+}
+
+function typeLines(lines, callback) {
+  const container = document.getElementById("typedText");
+  container.innerHTML = "";
+  let lineIdx = 0;
+  function processNextLine() {
+    if(lineIdx >= lines.length) { if(callback) callback(); return; }
+    const lineSpan = document.createElement("span");
+    lineSpan.className = (lineIdx % 2 === 0) ? "line-gold" : "line-pink";
+    container.appendChild(lineSpan);
+    const text = lines[lineIdx];
+    let charIdx = 0;
+    function stepChar() {
+      if(charIdx < text.length) {
+        lineSpan.textContent += text.charAt(charIdx);
+        charIdx++;
+        setTimeout(stepChar, 50);
+      } else {
+        lineIdx++;
+        setTimeout(processNextLine, 180);
+      }
+    }
+    stepChar();
+  }
+  processNextLine();
+}
+
+function openGift() {
+  const giftBox = document.getElementById("giftBox");
+  if(giftBox.classList.contains("open")) return;
+  giftBox.classList.add("open");
+  playAudioSafe();
+
+  for(let i=0; i<25; i++) hearts.push(new Heart());
+  loop();
+
+  const checkDataTimer = setInterval(() => {
+    if (isDataLoaded) {
+      clearInterval(checkDataTimer);
+      setTimeout(() => {
+        document.getElementById("giftScreen").classList.add("hide");
+        document.getElementById("wishScreen").classList.add("show");
+        typeLines(linesData, () => {
+          document.getElementById("nextStepBtn").style.display = "inline-block";
+        });
+      }, 700);
+    }
+  }, 100);
+}
+
+document.getElementById("giftScreen").addEventListener("click", openGift);
+document.getElementById("giftScreen").addEventListener("touchend", openGift, { once: true });
+
+document.getElementById("nextStepBtn").addEventListener("click", () => {
+  playAudioSafe();
+  document.getElementById("wishScreen").classList.remove("show");
+  document.getElementById("proposalScreen").classList.add("show");
+});
+
+document.getElementById("btnYes").addEventListener("click", () => {
+  playAudioSafe();
+  selectedChoice = "YES";
+  document.getElementById("topTextsWrap").style.display = "none";
+  document.getElementById("yesResult").style.display = "block";
+  sendBotReply("YES", "");
+
+  if (typeof confetti === 'function') {
+    confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    setTimeout(() => {
+      confetti({ particleCount: 60, angle: 60, spread: 55, origin: { x: 0 } });
+      confetti({ particleCount: 60, angle: 120, spread: 55, origin: { x: 1 } });
+    }, 300);
+  }
+
+  const defaultReply = wishType === 'birthday'
+    ? `Happy Birthday ${senderName}! অনেক অনেক শুভেচ্ছা ও ভালোবাসা! 🎂🎈`
+    : `হ্যাঁ ${senderName}! আমিও তোমাকে ভালোবাসি! ❤️🥰`;
+  const replyTxt = encodeURIComponent(defaultReply);
+  document.getElementById("waShare").href = waNumber ? `https://wa.me/${waNumber}?text=${replyTxt}` : `https://api.whatsapp.com/send?text=${replyTxt}`;
+});
+
+document.getElementById("btnNo").addEventListener("click", () => {
+  playAudioSafe();
+  selectedChoice = "NO";
+  document.getElementById("topTextsWrap").style.display = "none";
+  document.getElementById("noResult").style.display = "block";
+  sendBotReply("NO", "");
+});
+
+})();
+</script>
+</body>
+</html>
